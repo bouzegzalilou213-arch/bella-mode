@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bella Mode — vêtements et accessoires pour femme et homme, livrés dans les 58 wilayas d'Algérie. Paiement à la livraison. Commandez facilement sur WhatsApp."
+    />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Bella Mode — Vêtements & élégance algérienne</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+         ICÔNES (réutilisées partout grâce à <use href="#...">)
+         ============================================================ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path d="M6 8h12l1 12H5L6 8Z" />
+        <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+        <circle cx="7" cy="18" r="1.6" />
+        <circle cx="17" cy="18" r="1.6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 0 1 13.6-5.6L20 8" />
+        <path d="M20 4v4h-4" />
+        <path d="M20 13a8 8 0 0 1-13.6 5.6L4 16" />
+        <path d="M4 20v-4h4" />
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24">
+        <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14 14 0 0 0 5.4 4.8c.8.3 1.4.5 1.8.6a4.4 4.4 0 0 0 2-.1 3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4ZM12 21a9 9 0 0 1-4.6-1.3L3 21l1.3-4.3A9 9 0 1 1 12 21Z" />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="4.5" />
+        <circle cx="12" cy="12" r="3.4" />
+        <circle cx="16.6" cy="7.4" r="0.9" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z" />
+      </symbol>
+    </svg>
+
+    <div class="site">
+      <!-- ======================== BANDEAU ======================== -->
+      <div class="announcement">
+        <div class="container announcement-inner">
+          <span>Livraison dans les 58 wilayas</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Paiement à la livraison</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Échange sous 7 jours</span>
+        </div>
+      </div>
+
+      <!-- ======================== EN-TÊTE ======================== -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <button class="brand" data-action="scroll" data-target="accueil">
+            <span class="brand-mark">B</span>
+            <span class="brand-text">
+              <span class="brand-name" data-shop="name">Bella Mode</span>
+              <span class="brand-sub" data-shop="tagline">Mode algérienne</span>
+            </span>
+          </button>
+
+          <nav class="main-nav" aria-label="Navigation principale">
+            <button class="nav-link" data-action="scroll" data-target="boutique">Boutique</button>
+            <button class="nav-link" data-action="category" data-category="Femme">Femme</button>
+            <button class="nav-link" data-action="category" data-category="Homme">Homme</button>
+            <button class="nav-link" data-action="scroll" data-target="histoire">Notre histoire</button>
+            <button class="nav-link" data-action="scroll" data-target="avis">Avis</button>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              class="icon-link"
+              data-link="whatsapp-info"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Nous écrire sur WhatsApp"
+            >
+              <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+            </a>
+            <button class="bag-button" data-action="open-cart">
+              <svg class="icon"><use href="#i-bag"></use></svg>
+              <span class="bag-label">Panier</span>
+              <span class="bag-count" id="bag-count">0</span>
+            </button>
+            <button
+              class="menu-button"
+              id="menu-button"
+              data-action="toggle-menu"
+              aria-expanded="false"
+              aria-label="Ouvrir le menu"
+            >
+              <svg class="icon" id="menu-icon"><use href="#i-menu"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-nav" id="mobile-nav">
+          <button class="mobile-link" data-action="scroll" data-target="boutique">Boutique</button>
+          <button class="mobile-link" data-action="category" data-category="Femme">Femme</button>
+          <button class="mobile-link" data-action="category" data-category="Homme">Homme</button>
+          <button class="mobile-link" data-action="scroll" data-target="histoire">Notre histoire</button>
+          <button class="mobile-link" data-action="scroll" data-target="avis">Avis</button>
+          <a
+            class="btn btn-primary btn-block"
+            data-link="whatsapp-info"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+            Commander sur WhatsApp
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ========================== HÉRO ========================== -->
+        <section class="hero" id="accueil">
+          <div class="container hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow">Collection Automne · Hiver 2026</p>
+              <h1>L'élégance algérienne, <em>réinventée</em>.</h1>
+              <p class="hero-lead">
+                Des vêtements et accessoires choisis avec soin, pour la femme et l'homme
+                d'aujourd'hui. Commandez en quelques clics, payez à la livraison.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-action="scroll" data-target="boutique">
+                  Découvrir la collection
+                  <svg class="icon"><use href="#i-arrow"></use></svg>
+                </button>
+                <a
+                  class="btn btn-ghost"
+                  data-link="whatsapp-info"
+                  href="#"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+                  Commander sur WhatsApp
+                </a>
+              </div>
+              <div class="hero-meta">
+                <div>
+                  <strong>58</strong>
+                  <span>wilayas livrées</span>
+                </div>
+                <div>
+                  <strong>24–72h</strong>
+                  <span>expédition</span>
+                </div>
+                <div>
+                  <strong>7 jours</strong>
+                  <span>pour échanger</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-frame brand-panel">
+                <span class="bp-mark" aria-hidden="true">B</span>
+                <span class="bp-name">Bella Mode</span>
+                <span class="bp-note">Collection Automne · Hiver 2026</span>
+              </div>
+              <div class="hero-badge">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Nouveautés chaque semaine</strong>
+                  <span>Sélectionnées avec soin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== AVANTAGES ======================= -->
+        <section class="trust" aria-label="Nos engagements">
+          <div class="container trust-inner">
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-truck"></use></svg>
+              <div>
+                <strong>Livraison 58 wilayas</strong>
+                <span>À domicile ou en point relais</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-shield"></use></svg>
+              <div>
+                <strong>Paiement à la livraison</strong>
+                <span>Vous payez à la réception</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon"><use href="#i-refresh"></use></svg>
+              <div>
+                <strong>Échange sous 7 jours</strong>
+                <span>Une taille ne va pas ? On échange</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+              <div>
+                <strong>Commande sur WhatsApp</strong>
+                <span>Un conseil avant d'acheter</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== COLLECTION ====================== -->
+        <section class="section collection" id="boutique">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">La boutique</p>
+                <h2 class="section-title">Notre collection</h2>
+              </div>
+              <p class="section-desc">
+                Des pièces essentielles et des nouveautés, à prix justes. Ajoutez au panier,
+                choisissez votre taille, on s'occupe du reste.
+              </p>
+            </div>
+
+            <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+            <div class="product-grid" id="product-grid"></div>
+            <noscript>
+              <p style="margin-top: 24px">
+                Activez JavaScript dans votre navigateur pour afficher les produits et commander.
+              </p>
+            </noscript>
+          </div>
+        </section>
+
+        <!-- ========================= UNIVERS ======================== -->
+        <section class="section univers" aria-label="Nos univers">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">Pour chacun</p>
+                <h2 class="section-title">Trouvez votre style</h2>
+              </div>
+            </div>
+            <div class="univers-grid">
+              <button class="univers-card univers-femme" data-action="category" data-category="Femme">
+                <span class="univers-panel" aria-hidden="true"><span class="up-mark">F</span></span>
+                <span class="univers-overlay">
+                  <span class="univers-note">Robes, abayas, vestes</span>
+                  <span class="univers-label">
+                    Femme
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+              <button class="univers-card univers-homme" data-action="category" data-category="Homme">
+                <span class="univers-panel" aria-hidden="true"><span class="up-mark">H</span></span>
+                <span class="univers-overlay">
+                  <span class="univers-note">Chemises, jeans, vestes</span>
+                  <span class="univers-label">
+                    Homme
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+              <button class="univers-card univers-accessoires" data-action="category" data-category="Accessoires">
+                <span class="univers-panel" aria-hidden="true"><span class="up-mark">A</span></span>
+                <span class="univers-overlay">
+                  <span class="univers-note">Sacs, foulards</span>
+                  <span class="univers-label">
+                    Accessoires
+                    <svg class="icon"><use href="#i-arrow"></use></svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================= HISTOIRE ======================= -->
+        <section class="section story" id="histoire">
+          <div class="container story-inner">
+            <div class="story-media" data-reveal>
+              <div class="story-panel brand-panel">
+                <span class="bp-mark" aria-hidden="true">B</span>
+                <span class="bp-name">Depuis 2026</span>
+                <span class="bp-note">Née à Alger</span>
+              </div>
+              <div class="story-tag">
+                <span>Depuis 2026</span>
+                <strong>Née à Alger</strong>
+              </div>
+            </div>
+            <div class="story-copy" data-reveal>
+              <p class="kicker">Notre histoire</p>
+              <h2 class="section-title">La mode, sans intermédiaire.</h2>
+              <p>
+                Bella Mode est née d'une idée simple : rendre la belle mode accessible partout
+                en Algérie, avec des prix honnêtes et un service humain. Nous sélectionnons
+                chaque pièce pour sa qualité, sa coupe et sa durabilité.
+              </p>
+              <p>
+                Pas de paiement en ligne compliqué : vous commandez, nous vous conseillons sur
+                WhatsApp, et vous réglez à la livraison. Simple, rassurant, algérien.
+              </p>
+              <div class="stat-row">
+                <div class="stat">
+                  <strong>+2 000</strong>
+                  <span>commandes livrées</span>
+                </div>
+                <div class="stat">
+                  <strong>58</strong>
+                  <span>wilayas couvertes</span>
+                </div>
+                <div class="stat">
+                  <strong>4,9/5</strong>
+                  <span>satisfaction client</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== COMMENT COMMANDER ================== -->
+        <section class="section steps-section">
+          <div class="container">
+            <div class="section-head center" data-reveal>
+              <div>
+                <p class="kicker">Simple et sûr</p>
+                <h2 class="section-title">Comment commander</h2>
+              </div>
+            </div>
+            <div class="steps">
+              <div class="step" data-reveal>
+                <span class="step-num">01</span>
+                <h3>Choisissez vos articles</h3>
+                <p>Ajoutez vos pièces au panier et sélectionnez la taille.</p>
+              </div>
+              <div class="step" data-reveal>
+                <span class="step-num">02</span>
+                <h3>Laissez vos coordonnées</h3>
+                <p>Nom, téléphone, wilaya et adresse. Pas de carte bancaire.</p>
+              </div>
+              <div class="step" data-reveal>
+                <span class="step-num">03</span>
+                <h3>Payez à la livraison</h3>
+                <p>Vous réglez au livreur, une fois le colis reçu chez vous.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================== AVIS ========================= -->
+        <section class="section reviews" id="avis">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <p class="kicker">Elles et ils en parlent</p>
+                <h2 class="section-title">Vos retours</h2>
+              </div>
+              <p class="section-desc">Des clientes et clients de tout le pays, satisfaits.</p>
+            </div>
+            <div class="review-grid">
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  La robe est encore plus belle en vrai. Livraison rapide à Alger et la commande
+                  sur WhatsApp est très simple.
+                </blockquote>
+                <figcaption>
+                  <strong>Imene B.</strong>
+                  <span>Alger</span>
+                </figcaption>
+              </figure>
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  J'ai commandé une veste en jean pour mon frère. Tissu de qualité, taille
+                  parfaite. On a payé à la réception.
+                </blockquote>
+                <figcaption>
+                  <strong>Yacine M.</strong>
+                  <span>Oran</span>
+                </figcaption>
+              </figure>
+              <figure class="review-card" data-reveal>
+                <span class="stars" aria-hidden="true">
+                  <span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span><span class="star is-on">★</span
+                  ><span class="star is-on">★</span>
+                </span>
+                <blockquote>
+                  Service au top : on m'a conseillée sur la taille avant de valider. Le sac est
+                  magnifique, je recommande.
+                </blockquote>
+                <figcaption>
+                  <strong>Lilia K.</strong>
+                  <span>Constantine</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== NEWSLETTER ====================== -->
+        <section class="section newsletter-section">
+          <div class="container">
+            <div class="newsletter" data-reveal>
+              <div class="newsletter-copy">
+                <p class="kicker">Restons en contact</p>
+                <h2>Recevez les nouveautés en avant-première.</h2>
+                <p>
+                  Nouvelles pièces, offres et conseils taille. Un e-mail de temps en temps,
+                  jamais de spam.
+                </p>
+              </div>
+              <div id="newsletter-slot">
+                <form class="newsletter-form" id="newsletter-form" novalidate>
+                  <label class="sr-only" for="newsletter-email">Votre e-mail</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    required
+                    placeholder="votre@email.com"
+                    autocomplete="email"
+                  />
+                  <button type="submit" class="btn btn-primary">S'inscrire</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ========================== FOOTER ======================== -->
+      <footer class="site-footer" id="contact">
+        <div class="container footer-top">
+          <div class="footer-brand">
+            <div class="brand brand-footer">
+              <span class="brand-mark">B</span>
+              <span class="brand-text">
+                <span class="brand-name" data-shop="name">Bella Mode</span>
+                <span class="brand-sub" data-shop="tagline">Mode algérienne</span>
+              </span>
+            </div>
+            <p>
+              Vêtements et accessoires pour femme et homme. Livraison dans toute l'Algérie,
+              paiement à la livraison.
+            </p>
+            <div class="social-row">
+              <a
+                data-link="whatsapp-info"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+              >
+                <svg class="icon icon-fill"><use href="#i-whatsapp"></use></svg>
+              </a>
+              <a data-link="instagram" href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg class="icon"><use href="#i-instagram"></use></svg>
+              </a>
+              <a data-link="mail" href="#" aria-label="E-mail">
+                <svg class="icon"><use href="#i-mail"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Boutique</h3>
+            <button data-action="category" data-category="Femme">Femme</button>
+            <button data-action="category" data-category="Homme">Homme</button>
+            <button data-action="category" data-category="Chaussures">Chaussures</button>
+            <button data-action="category" data-category="Accessoires">Accessoires</button>
+          </div>
+
+          <div class="footer-col">
+            <h3>Aide</h3>
+            <button data-action="scroll" data-target="histoire">Notre histoire</button>
+            <button data-action="scroll" data-target="avis">Avis clients</button>
+            <a data-link="whatsapp-order" href="#" target="_blank" rel="noreferrer">Suivi de commande</a>
+            <a data-link="whatsapp-exchange" href="#" target="_blank" rel="noreferrer">Échanges & retours</a>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <a data-link="whatsapp-info" href="#" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a data-link="mail" href="#"><span data-shop="email">contact@bellamode.dz</span></a>
+            <span class="footer-muted">Alger, Algérie</span>
+            <span class="footer-muted">Sam – Jeu · 9h – 18h</span>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>© 2026 <span data-shop="name">Bella Mode</span>. Tous droits réservés.</p>
+          <div class="payments" aria-label="Moyens de paiement acceptés">
+            <span>Paiement à la livraison</span>
+            <span>Espèces</span>
+            <span>CIB / Edahabia</span>
+          </div>
+        </div>
+      </footer>
+
+      <!-- ========================== PANIER ======================== -->
+      <div class="cart-overlay" id="cart-overlay" data-action="close-cart" aria-hidden="true"></div>
+      <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Panier"></aside>
+
+      <!-- ====================== FICHE PRODUIT ===================== -->
+      <div id="quick-view-root"></div>
+
+      <!-- ========================== TOAST ========================= -->
+      <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg class="icon"><use href="#i-check"></use></svg>
+        <span id="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
